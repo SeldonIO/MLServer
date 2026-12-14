@@ -10,7 +10,11 @@ import aiofiles
 import logging
 import click
 import json
-import orjson
+
+try:
+    import orjson
+except ImportError:
+    orjson = None  # type: ignore
 
 from time import perf_counter as timer
 from typing import Dict, List, Optional, Tuple
@@ -201,7 +205,9 @@ def preprocess_items(
     invalid_inputs = []
     for item in items:
         try:
-            inference_request = InferenceRequest.model_validate(orjson.loads(item.item))
+            inference_request = InferenceRequest.model_validate(
+                json.loads(item.item) if orjson is None else orjson.loads(item.item)
+            )
             # try to use `id` from the input file to identify each request in the batch
             if inference_request.id is None:
                 inference_request.id = generate_uuid()
