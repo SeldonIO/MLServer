@@ -1,4 +1,4 @@
-import orjson
+import json
 
 from functools import lru_cache
 from typing import Optional, Tuple
@@ -11,7 +11,7 @@ MODEL_VERSION_PARAMETER = "model_version"
 @lru_cache
 def get_openapi_schema() -> dict:
     openapi_schema_path = files(__package__).joinpath("dataplane.json")
-    return orjson.loads(openapi_schema_path.read_bytes())
+    return json.loads(openapi_schema_path.read_bytes())
 
 
 def get_model_schema_uri(model_name: str, model_version: Optional[str]) -> str:
