@@ -55,7 +55,7 @@ class JsonHelloWorldModel(MLModel):
             outputs=[
                 types.ResponseOutput(
                     name="echo_response",
-                    shape=[len(response_bytes)],
+                    shape=[1],
                     datatype="BYTES",
                     data=[response_bytes],
                     parameters=types.Parameters(content_type="str"),
@@ -133,13 +133,14 @@ pp = PrettyPrinter(indent=1)
 inputs = {"name": "Foo Bar", "message": "Hello from Client (REST)!"}
 
 # NOTE: this uses characters rather than encoded bytes. It is recommended that you use the `mlserver` types to assist in the correct encoding.
+# Each BYTES element holds one JSON document, so the shape is [1].
 inputs_string = json.dumps(inputs)
 
 inference_request = {
     "inputs": [
         {
             "name": "echo_request",
-            "shape": [len(inputs_string)],
+            "shape": [1],
             "datatype": "BYTES",
             "data": [inputs_string],
         }
@@ -190,7 +191,7 @@ inference_request = types.InferenceRequest(
     inputs=[
         types.RequestInput(
             name="echo_request",
-            shape=[len(inputs_bytes)],
+            shape=[1],
             datatype="BYTES",
             data=[inputs_bytes],
             parameters=types.Parameters(content_type="str"),
